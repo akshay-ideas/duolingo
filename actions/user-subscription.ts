@@ -27,9 +27,9 @@ export const createStripeUrl = async () => {
   }
 
   // checkout
+  // allowed_payment_method_types: ["card"],
   const stripeSession = await stripe.checkout.sessions.create({
     mode: "subscription",
-    allowed_payment_method_types: ["card"],
     customer_email: user.emailAddresses[0].emailAddress,
     line_items: [
       {
